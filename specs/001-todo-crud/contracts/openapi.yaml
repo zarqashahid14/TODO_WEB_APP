@@ -1,0 +1,335 @@
+openapi: 3.0.3
+info:
+  title: Todo CRUD API
+  description: RESTful API for managing todo items with full CRUD operations
+  version: 1.0.0
+  contact:
+    name: Todo Web App Team
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: https://api.todo-app.example.com
+    description: Production server (placeholder)
+
+tags:
+  - name: todos
+    description: Todo item operations
+
+paths:
+  /api/v1/todos:
+    get:
+      tags:
+        - todos
+      summary: List all todos
+      description: Retrieve a list of all todo items, ordered by creation date (newest first)
+      operationId: listTodos
+      responses:
+        '200':
+          description: Successful response with list of todos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Todo'
+              example:
+                - id: "550e8400-e29b-41d4-a716-446655440000"
+                  title: "Buy groceries"
+                  completed: false
+                  created_at: "2026-02-08T10:30:00Z"
+                  updated_at: "2026-02-08T10:30:00Z"
+                - id: "550e8400-e29b-41d4-a716-446655440001"
+                  title: "Finish project documentation"
+                  completed: true
+                  created_at: "2026-02-07T15:20:00Z"
+                  updated_at: "2026-02-08T09:15:00Z"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      tags:
+        - todos
+      summary: Create a new todo
+      description: Create a new todo item with the provided title and optional completion status
+      operationId: createTodo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TodoCreate'
+            example:
+              title: "Call dentist for appointment"
+              completed: false
+      responses:
+        '201':
+          description: Todo created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+              example:
+                id: "550e8400-e29b-41d4-a716-446655440002"
+                title: "Call dentist for appointment"
+                completed: false
+                created_at: "2026-02-08T14:45:00Z"
+                updated_at: "2026-02-08T14:45:00Z"
+        '400':
+          description: Bad request - validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                detail:
+                  - loc: ["body", "title"]
+                    msg: "Title cannot be empty or whitespace only"
+                    type: "value_error"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/v1/todos/{todo_id}:
+    get:
+      tags:
+        - todos
+      summary: Get a single todo
+      description: Retrieve a specific todo item by its ID
+      operationId: getTodo
+      parameters:
+        - name: todo_id
+          in: path
+          required: true
+          description: UUID of the todo item
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful response with todo details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+              example:
+                id: "550e8400-e29b-41d4-a716-446655440000"
+                title: "Buy groceries"
+                completed: false
+                created_at: "2026-02-08T10:30:00Z"
+                updated_at: "2026-02-08T10:30:00Z"
+        '404':
+          description: Todo not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: "Todo not found"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - todos
+      summary: Update a todo
+      description: Update an existing todo item's title and/or completion status
+      operationId: updateTodo
+      parameters:
+        - name: todo_id
+          in: path
+          required: true
+          description: UUID of the todo item
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TodoUpdate'
+            example:
+              title: "Buy groceries and cook dinner"
+              completed: true
+      responses:
+        '200':
+          description: Todo updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+              example:
+                id: "550e8400-e29b-41d4-a716-446655440000"
+                title: "Buy groceries and cook dinner"
+                completed: true
+                created_at: "2026-02-08T10:30:00Z"
+                updated_at: "2026-02-08T16:20:00Z"
+        '400':
+          description: Bad request - validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '404':
+          description: Todo not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: "Todo not found"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags:
+        - todos
+      summary: Delete a todo
+      description: Permanently delete a todo item
+      operationId: deleteTodo
+      parameters:
+        - name: todo_id
+          in: path
+          required: true
+          description: UUID of the todo item
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Todo deleted successfully (no content)
+        '404':
+          description: Todo not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: "Todo not found"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Todo:
+      type: object
+      required:
+        - id
+        - title
+        - completed
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the todo
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: The todo item title/description
+          example: "Buy groceries"
+        completed:
+          type: boolean
+          description: Completion status of the todo
+          example: false
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the todo was created (ISO 8601, UTC)
+          example: "2026-02-08T10:30:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the todo was last updated (ISO 8601, UTC)
+          example: "2026-02-08T10:30:00Z"
+
+    TodoCreate:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: The todo item title/description
+          example: "Call dentist for appointment"
+        completed:
+          type: boolean
+          description: Initial completion status (defaults to false if not provided)
+          default: false
+          example: false
+
+    TodoUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: Updated todo title (optional)
+          example: "Buy groceries and cook dinner"
+        completed:
+          type: boolean
+          description: Updated completion status (optional)
+          example: true
+      minProperties: 1
+      description: At least one field must be provided for update
+
+    Error:
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          type: string
+          description: Human-readable error message
+          example: "Todo not found"
+
+    ValidationError:
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          type: array
+          items:
+            type: object
+            properties:
+              loc:
+                type: array
+                items:
+                  type: string
+                description: Location of the validation error
+                example: ["body", "title"]
+              msg:
+                type: string
+                description: Error message
+                example: "Title cannot be empty or whitespace only"
+              type:
+                type: string
+                description: Error type
+                example: "value_error"

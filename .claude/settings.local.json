@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.specify/scripts/bash/check-prerequisites.sh:*)",
+      "Bash(if [ -d \"checklists\" ])",
+      "Bash(then ls -la checklists/)",
+      "Bash(else echo \"No checklists directory found\")",
+      "Bash(fi)",
+      "Bash(if:*)",
+      "Bash(then echo \"EXISTS\")",
+      "Bash(else echo \"MISSING\")",
+      "Bash(python -c \"from app.models.todo import Todo; from app.db.base import Base; print\\(''Models imported successfully''\\)\")",
+      "Bash(.specify/scripts/bash/create-phr.sh:*)",
+      "Bash(git --version)",
+      "Bash(git add:*)"
+    ]
+  }
+}

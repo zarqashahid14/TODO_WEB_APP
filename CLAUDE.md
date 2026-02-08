@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- Python 3.11+ (backend), TypeScript 5.0+ (frontend) (001-todo-crud)
+- Neon DB (PostgreSQL-compatible, serverless) (001-todo-crud)
+
+## Recent Changes
+- 001-todo-crud: Added Python 3.11+ (backend), TypeScript 5.0+ (frontend)

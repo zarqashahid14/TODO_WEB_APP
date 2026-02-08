@@ -1,55 +1,150 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Todo Web App Constitution - Phase 2
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. API-First Development
+All features must be designed with a clear API contract before implementation. Backend endpoints are defined first, then frontend consumes them. API contracts must be documented and versioned.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Type Safety
+- **Backend**: All Python code must use type hints for function signatures and return types
+- **Frontend**: TypeScript must be used exclusively; no JavaScript files allowed in source code
+- Type definitions must be shared between frontend and backend where applicable
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Code Quality Standards (NON-NEGOTIABLE)
+- **Backend**: All Python code must strictly follow PEP8 style guidelines
+  - Use `black` for formatting (line length: 88 characters)
+  - Use `flake8` for linting
+  - Use `mypy` for type checking
+- **Frontend**: All TypeScript code must follow consistent style
+  - Use ESLint with TypeScript rules
+  - Use Prettier for formatting
+  - Strict TypeScript mode enabled
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Separation of Concerns
+- Backend and frontend are completely separate codebases in `/backend` and `/frontend` directories
+- No mixing of backend and frontend code
+- Communication only through REST API endpoints
+- Shared types/schemas maintained separately and imported as needed
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Testing Requirements
+- **Backend**: Minimum 80% code coverage with pytest
+  - Unit tests for all business logic
+  - Integration tests for API endpoints
+  - Database tests using test database
+- **Frontend**: Component tests with React Testing Library
+  - Unit tests for utilities and hooks
+  - Integration tests for key user flows
 
-### [PRINCIPLE_6_NAME]
+### VI. Database Management
+- All database interactions through SQLAlchemy ORM
+- Migrations managed with Alembic
+- No raw SQL queries except for complex optimizations (must be documented)
+- Database schema changes require migration scripts
 
+## Technology Stack
 
-[PRINCIPLE__DESCRIPTION]
+### Backend
+- **Framework**: FastAPI 0.100+
+- **Language**: Python 3.11+
+- **Database**: Neon DB (PostgreSQL-compatible)
+- **ORM**: SQLAlchemy 2.0+
+- **Migrations**: Alembic
+- **Testing**: pytest, pytest-asyncio
+- **Validation**: Pydantic v2
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Frontend
+- **Framework**: Next.js 14+ (App Router)
+- **Language**: TypeScript 5.0+
+- **Styling**: Tailwind CSS
+- **State Management**: React Context / Zustand (as needed)
+- **HTTP Client**: fetch API / axios
+- **Testing**: Jest, React Testing Library
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Database
+- **Provider**: Neon DB (Serverless PostgreSQL)
+- **Connection**: asyncpg for async operations
+- **Pooling**: Built-in Neon connection pooling
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Project Structure
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+```
+/backend
+  /app
+    /api          # API route handlers
+    /models       # SQLAlchemy models
+    /schemas      # Pydantic schemas
+    /services     # Business logic
+    /core         # Config, dependencies
+    /db           # Database connection
+  /tests          # Backend tests
+  /alembic        # Database migrations
+  main.py         # FastAPI application entry
+  requirements.txt
+
+/frontend
+  /app            # Next.js app directory
+    /components   # React components
+    /lib          # Utilities and helpers
+    /types        # TypeScript type definitions
+  /public         # Static assets
+  /tests          # Frontend tests
+  package.json
+  tsconfig.json
+  next.config.js
+```
+
+## Coding Standards
+
+### Backend (Python/FastAPI)
+1. **PEP8 Compliance**: All code must pass `flake8` and `black` checks
+2. **Type Hints**: Required for all function signatures
+3. **Docstrings**: Required for all public functions (Google style)
+4. **Async/Await**: Use async endpoints for I/O operations
+5. **Error Handling**: Use FastAPI HTTPException with appropriate status codes
+6. **Validation**: Use Pydantic models for request/response validation
+
+### Frontend (TypeScript/Next.js)
+1. **TypeScript Strict Mode**: Enabled in tsconfig.json
+2. **No `any` Types**: Explicit types required; `unknown` preferred over `any`
+3. **Component Structure**: Functional components with TypeScript interfaces for props
+4. **File Naming**: kebab-case for files, PascalCase for components
+5. **Import Order**: External → Internal → Relative (enforced by ESLint)
+6. **Error Handling**: Proper error boundaries and user-friendly error messages
+
+## Development Workflow
+
+### Feature Development
+1. Create feature specification using `/sp.specify`
+2. Generate technical plan using `/sp.plan`
+3. Break down into tasks using `/sp.tasks`
+4. Implement using `/sp.implement`
+5. All changes must pass linting and tests before commit
+
+### Code Review Requirements
+- All code must pass automated checks (linting, type checking, tests)
+- Backend changes require API documentation updates
+- Frontend changes require component documentation
+- Database changes require migration scripts
+
+### Quality Gates
+- **Pre-commit**: Linting and formatting checks
+- **Pre-push**: All tests must pass
+- **PR Merge**: Code review approval + CI/CD pipeline success
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Constitution Authority
+This constitution supersedes all other development practices. Any deviation must be documented with justification and approved.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Amendment Process
+1. Propose amendment with rationale
+2. Document impact analysis
+3. Update constitution version
+4. Communicate changes to all developers
+
+### Compliance
+- All pull requests must verify compliance with this constitution
+- Complexity and technical debt must be justified
+- Regular audits to ensure adherence
+
+**Version**: 1.0.0 | **Ratified**: 2026-02-08 | **Last Amended**: 2026-02-08
