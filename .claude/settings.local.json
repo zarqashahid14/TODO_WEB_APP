@@ -12,7 +12,9 @@
       "Bash(python -c \"from app.models.todo import Todo; from app.db.base import Base; print\\(''Models imported successfully''\\)\")",
       "Bash(.specify/scripts/bash/create-phr.sh:*)",
       "Bash(git --version)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat\\(todo-crud\\): implement complete todo CRUD application\n\nImplemented full-stack todo list application with FastAPI backend and Next.js frontend.\n\nBackend \\(FastAPI + PostgreSQL/Neon DB\\):\n- REST API with 5 endpoints \\(create, read, update, delete, toggle\\)\n- SQLAlchemy ORM models with UUID primary keys\n- Pydantic validation schemas\n- Service layer with business logic\n- Alembic database migrations\n- CORS middleware configuration\n- Health check endpoint\n\nFrontend \\(Next.js 14 + React 18 + TypeScript\\):\n- Responsive UI with Tailwind CSS\n- TodoForm component for creating todos\n- TodoList component with empty state handling\n- TodoItem component with inline editing, completion toggle, and delete\n- Reusable UI components \\(Button, Input, Checkbox\\)\n- Type-safe API client with error handling\n- Loading states and user-friendly error messages\n\nAll 71 tasks completed across 7 phases:\n- Phase 1: Setup \\(10 tasks\\)\n- Phase 2: Foundational infrastructure \\(13 tasks\\)\n- Phase 3: User Story 1 - Create/View todos \\(15 tasks\\)\n- Phase 4: User Story 2 - Toggle completion \\(6 tasks\\)\n- Phase 5: User Story 3 - Edit todos \\(10 tasks\\)\n- Phase 6: User Story 4 - Delete todos \\(6 tasks\\)\n- Phase 7: Polish and documentation \\(11 tasks\\)\n\nFiles created: 52 \\(26 backend, 24 frontend, 2 root\\)\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push -u origin 001-todo-crud)"
     ]
   }
 }
