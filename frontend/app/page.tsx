@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Todo } from "@/lib/types";
-import { createTodo, getTodos, toggleTodoCompletion, updateTodo, deleteTodo } from "@/lib/todoApi";
+import { createTodo, getTodos, toggleTodoCompletion, updateTodo, deleteTodo } from "../lib/todoapi";
 import TodoForm from "./components/TodoForm";
 import TodoList from "./components/TodoList";
 
